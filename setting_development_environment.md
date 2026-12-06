@@ -43,12 +43,6 @@ Under follow number with - Tab Character
 # Cyber Security 
 ## Basic Linux commands for managing files and directories:
 
-You're right. The earlier list covered only basic Linux commands. You also need commands for **searching files, searching text inside files, counting matching lines, filtering output, finding recently modified files, and sorting results**.
-
-Below is a more comprehensive Linux command reference, with examples and explanations.
-
-# **1. Basic Linux commands**
-
 | Task                               | Command  | Example                  |
 | ---------------------------------- | -------- | ------------------------ |
 | Print working directory            | `pwd`    | `pwd`                    |
