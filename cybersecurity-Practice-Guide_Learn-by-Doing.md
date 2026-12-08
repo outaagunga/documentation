@@ -713,7 +713,7 @@ You should see `2 192.168.1.50` and `1 203.0.113.45`. Now compare the two result
 chmod o-w project_k.txt
 ```
 ```bash
-# Giving only write permision
+# Giving only read permision
 chmod ug=r project_x.txt
 ```
 
