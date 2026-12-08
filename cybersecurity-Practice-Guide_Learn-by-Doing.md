@@ -716,6 +716,10 @@ chmod o-w project_k.txt
 # Giving only read permision
 chmod ug=r project_x.txt
 ```
+```bash
+# Verify or check directory permissions
+ls -ld <direcory_name>
+```
 
 ### Lab 3.1 — Who am I, and who else is on this system?
 
