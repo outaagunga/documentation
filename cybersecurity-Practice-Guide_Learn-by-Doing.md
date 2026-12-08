@@ -712,6 +712,10 @@ You should see `2 192.168.1.50` and `1 203.0.113.45`. Now compare the two result
 # e.g Removing write permission from others on the project_k.txt file  
 chmod o-w project_k.txt
 ```
+```bash
+# Giving only write permision
+chmod ug=r project_x.txt
+```
 
 ### Lab 3.1 — Who am I, and who else is on this system?
 
