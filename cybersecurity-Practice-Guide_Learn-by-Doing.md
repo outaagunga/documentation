@@ -703,6 +703,11 @@ You should see `2 192.168.1.50` and `1 203.0.113.45`. Now compare the two result
 ## Phase 3 — Users, permissions, and remote access
 
 **Goal:** audit who exists on a system and what they are allowed to do, then work on other machines securely. Attackers who get in almost always try to add accounts, widen permissions, or reuse remote access, so defenders audit exactly these things.
+```bash
+[TYPE] -- [OWNER] -- [GROUP] -- [OTHERS]  
+   d       rwx        r-x         r-x  
+   -       rwx        r-x         r-x
+```
 
 ### Lab 3.1 — Who am I, and who else is on this system?
 
