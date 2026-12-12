@@ -796,6 +796,111 @@ Remember the last two events in the sample log: a `useradd` creating `support`, 
 
 ### Lab 3.2 — Create, change, and lock accounts (in your lab VM only)
 
+#### Task 1. Add a new user
+A new employee has joined the Research department. Add them to the system with the username `researcher9`.
+
+**1. Create the user.**
+
+```
+sudo useradd researcher9
+```
+
+**2. Add the user to the `research_team` group as their primary group.** Use `usermod` with the `-g` option.
+
+```
+sudo usermod -g research_team researcher9
+```
+
+**Tip:** You can perform both steps at once by specifying the group when you create the user:
+
+```
+sudo useradd -g research_team researcher9
+```
+
+Click **Check my progress** to verify. You should have created `researcher9` and set `research_team` as their primary group.
+
+---
+
+#### Task 2. Assign file ownership
+
+`researcher9` will take responsibility for `project_r`. Make them the owner of `project_r.txt`, which is located in `/home/researcher2/projects` and is currently owned by `researcher2`.
+
+Use `chown` to change the file's owner:
+
+```
+sudo chown researcher9 /home/researcher2/projects/project_r.txt
+```
+
+Click **Check my progress** to verify. You should have made `researcher9` the owner of `project_r.txt`.
+
+---
+
+#### Task 3. Add the user to a secondary group
+
+A couple of months later, the employee's role changes and they now work in both the Research and Sales departments. Add `researcher9` to `sales_team` as a secondary group. Their primary group remains `research_team`.
+
+Use `usermod` with the `-a` (append) and `-G` (supplementary groups) options:
+
+```
+sudo usermod -a -G sales_team researcher9
+```
+
+**Note:** Linux command options are case-sensitive. Use a lowercase `-a` and an uppercase `-G`. Always include `-a`; without it, `-G` replaces all of the user's existing secondary groups instead of adding to them.
+
+Click **Check my progress** to verify. You should have added `researcher9` to the supplementary group `sales_team`.
+
+---
+#### Task H. Lock a user account
+
+```
+sudo usermod -L researcher9
+```
+To confirm the account is locked, check its status:
+
+```
+sudo passwd -S researcher9
+```
+
+The second field in the output will show `L` (locked).
+
+To unlock the account later, use the `-U` option:
+
+```
+sudo usermod -U researcher9
+```
+
+**Notes:**
+- `-L` (uppercase) locks the account, while `-l` (lowercase) renames the user's login name. Check your capitalization.
+
+
+#### Task 4. Delete a user
+
+A year later, `researcher9` leaves the company. Remove them from the system.
+
+**1. Delete the user.**
+
+```
+sudo userdel researcher9
+```
+
+You may see the following message:
+
+```
+userdel: group researcher9 not removed because it is not the primary group of user researcher9
+```
+
+This is expected. In this lab, `researcher9`'s primary group was changed to `research_team`, so the user's original private group (`researcher9`) was left behind with no members.
+
+**Note:** On most Linux systems, creating a user also creates a private group with the same name. After removing a user, it's good practice to clean up any empty groups left behind.
+
+**2. Delete the leftover group.**
+
+```
+sudo groupdel researcher9
+```
+
+Click **Check my progress** to verify. You should have removed `researcher9` and their leftover group from the system.
+
 | Task                           | Command                                     |
 | ------------------------------ | ------------------------------------------- |
 | Create user with primary group | `sudo useradd -g research_team researcher9` |
