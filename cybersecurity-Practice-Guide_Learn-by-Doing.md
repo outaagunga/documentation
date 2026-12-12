@@ -796,6 +796,21 @@ Remember the last two events in the sample log: a `useradd` creating `support`, 
 
 ### Lab 3.2 — Create, change, and lock accounts (in your lab VM only)
 
+| Task                           | Command                                     |
+| ------------------------------ | ------------------------------------------- |
+| Create user with primary group | `sudo useradd -g research_team researcher9` |
+| Change primary group           | `sudo usermod -g research_team researcher9` |
+| Change file owner              | `sudo chown researcher9 file.txt`           |
+| Add supplementary group        | `sudo usermod -a -G sales_team researcher9` |
+| View user and group details    | `id researcher9`                            |
+| Delete user                    | `sudo userdel researcher9`                  |
+| Delete user and home directory | `sudo userdel -r researcher9`               |
+| Delete unused group            | `sudo groupdel researcher9`                 |
+
+- `-g` = Change the primary group.
+- `-G` = Set supplementary groups (replaces the existing supplementary group list).
+- `-a -G` = Add supplementary groups without removing existing memberships.
+
 **Learn:** `useradd`, `passwd`, `groupadd`, `usermod`, `userdel`. *Why analysts use them:* you must understand how accounts are created to recognise when an attacker has done it, and to respond by locking or removing accounts.
 
 **Execute**
