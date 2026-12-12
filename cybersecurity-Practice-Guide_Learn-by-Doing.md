@@ -713,11 +713,13 @@ You should see `2 192.168.1.50` and `1 203.0.113.45`. Now compare the two result
 chmod o-w project_k.txt
 ```
 ```bash
-# Giving only read permision
-chmod ug=r project_x.txt
+# Granting or removing all permissions e.g to group 
+chmod g+rwx <file_name>
+chmod g-rwx <file_name>   
 ```
 ```bash
-# Verify or check directory permissions
+# Verify or check permissions
+ls -la <file_name>  
 ls -ld <direcory_name>
 ```
 
