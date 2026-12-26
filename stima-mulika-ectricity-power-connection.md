@@ -1,7 +1,5 @@
 ## scenario  
 
---- 
-
 **The Setup:**  
 House C is tapping power without its own meter. They took the **Live** wire from House A and the **Neutral** wire from House B. House A and House B have separate electric meters.
 
