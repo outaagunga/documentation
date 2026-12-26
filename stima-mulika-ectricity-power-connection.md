@@ -16,12 +16,16 @@ However, several real-world electrical and safety factors affect whether applian
 ## Why Power Strength Might Drop or Fail
 
 • **Voltage drop from thin or long cables**. Informal connections often use thin, undersized wires (such as makeshift flex cables, coaxial, or Ethernet wires) strung over long distances. High electrical resistance causes severe voltage drop under load, meaning low-draw items like LED bulbs or phone chargers might work, while heavy appliances (fridges, irons, cookers) will fail to start or burn out.  
+
 • **Different transformers**. If House A and House B happen to be fed by two completely separate distribution transformers, their neutral lines do not share the same reference path. The circuit will be incomplete, and appliances in House C will receive zero power.  
+
 • **Grid overload and brownouts**. In high-density areas where multiple households tap into the same local distribution lines illegally, the neighborhood transformer is often heavily overloaded, pulling the baseline voltage down well below 240 V for everyone.  
 
 ## Severe Safety and Metering Hazards
 
 • **Floating neutral danger**. If the neutral connection from House B becomes loose, corrodes, or is disconnected while House A's live wire is still attached, House C experiences a "floating neutral." Any metal appliance casing in House C can instantly become energized at 240 V, creating a lethal electrocution hazard.  
+
 • **Bypassing protective breakers**. Tapping directly off terminals often bypasses proper Miniature Circuit Breakers (MCBs) and Residual Current Devices (RCDs), meaning a short circuit in House C can easily spark an electrical fire before any breaker trips.  
+
 • **Smart meter tamper detection**. Modern prepaid smart meters continuously measure current on both the live and neutral terminals. Because House A's meter sees current leaving on the live wire without returning on its own neutral—and House B's meter sees current returning on its neutral without leaving on its live—both meters will register a current imbalance, which triggers tamper alerts, error codes, or automatic remote disconnection.  
 
